@@ -1,5 +1,11 @@
 # @cloudflare/pages-plugin-cloudflare-access
 
+## 1.0.7
+
+### Patch Changes
+
+- Harden validation of Cloudflare Access application tokens.
+
 ## 1.0.6
 
 ### Patch Changes
