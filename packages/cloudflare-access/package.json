@@ -1,6 +1,6 @@
 {
   "name": "@cloudflare/pages-plugin-cloudflare-access",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "homepage": "https://developers.cloudflare.com/pages/platform/functions/plugins/cloudflare-access/",
   "bugs": {
     "url": "https://github.com/cloudflare/pages-plugins/issues"

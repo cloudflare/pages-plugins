@@ -81,29 +81,6 @@ const generateValidator =
       ["verify"],
     );
 
-    const unroundedSecondsSinceEpoch = Date.now() / 1000;
-
-    const payloadObj = JSON.parse(textDecoder.decode(base64URLDecode(payload)));
-
-    if (payloadObj.iss && payloadObj.iss !== certsURL.origin) {
-      throw new Error("JWT issuer is incorrect.");
-    }
-    if (payloadObj.aud && !payloadObj.aud.includes(aud)) {
-      throw new Error("JWT audience is incorrect.");
-    }
-    if (
-      payloadObj.exp &&
-      Math.floor(unroundedSecondsSinceEpoch) >= payloadObj.exp
-    ) {
-      throw new Error("JWT has expired.");
-    }
-    if (
-      payloadObj.nbf &&
-      Math.ceil(unroundedSecondsSinceEpoch) < payloadObj.nbf
-    ) {
-      throw new Error("JWT is not yet valid.");
-    }
-
     const verified = await crypto.subtle.verify(
       "RSASSA-PKCS1-v1_5",
       key,
@@ -112,6 +89,34 @@ const generateValidator =
     );
     if (!verified) {
       throw new Error("Could not verify JWT.");
+    }
+
+    const payloadObj = JSON.parse(textDecoder.decode(base64URLDecode(payload)));
+    const { type, auth_status, iss, aud: audience, exp, nbf } = payloadObj;
+    const now = Date.now() / 1000;
+
+    if (type !== "app" || auth_status === "NONE") {
+      throw new Error("JWT is not an authenticated Access application token.");
+    }
+    if (iss !== certsURL.origin) {
+      throw new Error("JWT issuer is incorrect.");
+    }
+    const audiences = typeof audience === "string" ? [audience] : audience;
+    if (
+      !Array.isArray(audiences) ||
+      !audiences.every((value) => typeof value === "string") ||
+      !audiences.includes(aud)
+    ) {
+      throw new Error("JWT audience is incorrect.");
+    }
+    if (typeof exp !== "number" || !Number.isFinite(exp) || now >= exp) {
+      throw new Error("JWT expiration is invalid or has passed.");
+    }
+    if (
+      nbf !== undefined &&
+      (typeof nbf !== "number" || !Number.isFinite(nbf) || now < nbf)
+    ) {
+      throw new Error("JWT not-before time is invalid or has not arrived.");
     }
 
     return { jwt, payload: payloadObj };
