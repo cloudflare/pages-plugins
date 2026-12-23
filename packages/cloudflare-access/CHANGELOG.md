@@ -1,5 +1,11 @@
 # @cloudflare/pages-plugin-cloudflare-access
 
+## 1.0.6
+
+### Patch Changes
+
+- Release a patch version to validate npm Trusted Publishing.
+
 ## 1.0.5
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @cloudflare/pages-plugin-sentry
 
+## 1.1.5
+
+### Patch Changes
+
+- Release a patch version to validate npm Trusted Publishing.
+
 ## 1.1.4
 
 ### Patch Changes
