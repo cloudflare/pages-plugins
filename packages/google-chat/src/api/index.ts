@@ -210,7 +210,7 @@ export class GoogleChatAPI {
 
   updateMessage = async (
     args: // 'message.name' is almost certainly meant to be just 'name', so we handle both cases to be nice
-    | {
+      | {
           "message.name": string;
         }
       | { name: string }

@@ -1,5 +1,5 @@
-import { parse } from "cookie";
 import type { PluginArgs, PluginData } from "@cloudflare/pages-plugin-stytch";
+import { parse } from "cookie";
 
 type StytchPagesPluginFunction<
   Env = unknown,
