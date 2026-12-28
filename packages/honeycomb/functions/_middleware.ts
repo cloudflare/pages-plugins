@@ -38,7 +38,7 @@ function proxyFetch(
           childSpan.addResponse(response);
           childSpan.finish();
         })
-        .catch((reason) => {
+        .catch((reason: unknown) => {
           childSpan.addData({ exception: reason });
           childSpan.finish();
         });

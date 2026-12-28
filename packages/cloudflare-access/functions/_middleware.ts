@@ -141,7 +141,9 @@ export const onRequest: CloudflareAccessPagesPluginFunction = async ({
     };
 
     return next();
-  } catch {}
+  } catch {
+    // Requests without a valid token are redirected to the login page.
+  }
 
   return new Response(null, {
     status: 302,

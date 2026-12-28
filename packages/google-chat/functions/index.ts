@@ -33,7 +33,9 @@ export const onRequestPost: GoogleChatPagesPluginFunction = async ({
   let authorized = false;
   try {
     authorized = await isAuthorized(request);
-  } catch {}
+  } catch {
+    // Requests that cannot be verified are not authorized.
+  }
 
   if (!authorized) {
     return new Response(null, { status: 403 });

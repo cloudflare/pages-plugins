@@ -1,5 +1,5 @@
-import { ImageResponse } from "@vercel/og";
-import { FunctionComponent } from "react";
+import type { ImageResponse } from "@vercel/og";
+import type { FunctionComponent } from "react";
 
 type ProvidedProps = {
   pathname: string;
