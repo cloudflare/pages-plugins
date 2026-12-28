@@ -77,9 +77,9 @@ export const onRequestGet: vercelOGPagesPluginFunction = async ({
               `<meta property="og:image" content="${
                 url.href
               }${imagePathSuffix}" /><meta property="og:image:height" content="${
-                630 || options.height
+                options?.height ?? 630
               }" /><meta property="og:image:width" content="${
-                1200 || options.width
+                options?.width ?? 1200
               }" />`,
               { html: true },
             );
