@@ -14,6 +14,8 @@ If you would like to contribute to this repository, for any non-trivial changes,
 1. `npm i`
 1. `npm run build`
 
+Before opening a pull request, run `npm test`, `npm run lint` and `npm run format:check`. `npm run format` fixes formatting.
+
 ## Changesets
 
 When making a change, [add and commit a changeset as part of work](https://github.com/changesets/changesets/blob/main/docs/intro-to-using-changesets.md#adding-changesets). This allows us to automatically generate a CHANGELOG and to publish the updated package to npm.

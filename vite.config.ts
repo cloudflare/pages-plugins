@@ -1,0 +1,80 @@
+import cloudflare from "@cloudflare/oxlint-config/vite-plus";
+import { defineConfig } from "vite-plus";
+
+export default defineConfig({
+  fmt: {
+    printWidth: 80,
+    // Reformatting it would conflict with #73.
+    ignorePatterns: [".github/workflows/semgrep.yml"],
+    sortImports: { newlinesBetween: false },
+    // The Oxfmt key order would rewrite every published package.json.
+    sortPackageJson: false,
+  },
+  lint: {
+    extends: [cloudflare],
+    env: cloudflare.env,
+    ignorePatterns: [
+      ...cloudflare.ignorePatterns,
+      "**/_worker.js/**",
+      "**/dist/**",
+    ],
+    // The plugin functions have existing compiler errors. `npm run build` runs
+    // `tsc` for the packages that have an `src` folder.
+    options: { typeAware: true, typeCheck: false },
+    rules: {
+      // Style only.
+      "eslint/curly": "off",
+      "quality/no-conditional-empty-object-spread": "off",
+      "typescript/array-type": "off",
+      "unicorn/catch-error-name": "off",
+      "unicorn/no-useless-spread": "off",
+      "unicorn/prefer-string-raw": "off",
+      "unicorn/prefer-string-replace-all": "off",
+
+      // Plugin types mirror `PagesPluginFunction`, which uses
+      // `Params extends string = any` and `Record<string, unknown>` data.
+      "quality/no-unsafe-dictionary-type": "off",
+      "typescript/no-explicit-any": "off",
+
+      // JSON responses, tokens and bindings are untyped.
+      "typescript/no-unsafe-argument": "off",
+      "typescript/no-unsafe-assignment": "off",
+      "typescript/no-unsafe-call": "off",
+      "typescript/no-unsafe-member-access": "off",
+      "typescript/no-unsafe-return": "off",
+      "typescript/no-unsafe-type-assertion": "off",
+
+      // `{}` is part of the published types.
+      "typescript/no-empty-object-type": "off",
+
+      // `json<T>()` takes its type from the assertion, so it is needed.
+      "typescript/no-unnecessary-type-assertion": "off",
+
+      // Rules this project already enforced that are not in the preset.
+      "eslint/no-inner-declarations": "error",
+      "eslint/no-template-curly-in-string": "error",
+      "eslint/prefer-rest-params": "error",
+      "eslint/prefer-spread": "error",
+      "typescript/no-namespace": "error",
+      "typescript/no-this-alias": "error",
+      "typescript/no-var-requires": "error",
+    },
+    overrides: [
+      {
+        // Errors from later handlers must not turn into a login redirect, so
+        // `next()` is returned from the `try` block without `await`.
+        files: ["packages/cloudflare-access/functions/_middleware.ts"],
+        rules: { "typescript/return-await": "off" },
+      },
+      {
+        // Bindings are traced through proxies.
+        files: ["packages/honeycomb/functions/_middleware.ts"],
+        rules: {
+          "quality/no-reflect-apply": "off",
+          "quality/no-reflect-get": "off",
+          "typescript/no-unsafe-function-type": "off",
+        },
+      },
+    ],
+  },
+});
