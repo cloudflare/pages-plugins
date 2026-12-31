@@ -41,8 +41,12 @@ export default defineConfig({
   ],
   fmt: {
     printWidth: 80,
-    // Reformatting it would conflict with #73.
-    ignorePatterns: [".github/workflows/semgrep.yml"],
+    ignorePatterns: [
+      // Reformatting it would conflict with #73.
+      ".github/workflows/semgrep.yml",
+      // `changeset version` writes code blocks that Oxfmt formats differently.
+      "**/CHANGELOG.md",
+    ],
     sortImports: { newlinesBetween: false },
     // The Oxfmt key order would rewrite every published package.json.
     sortPackageJson: false,
