@@ -185,7 +185,7 @@ export class GoogleChatAPI {
           name: string;
         }
       | { space: string; message: string },
-    // oxlint-disable-next-line typescript/no-empty-object-type -- Published type.
+    // oxlint-disable-next-line typescript/no-empty-object-type, typescript/no-restricted-types -- Published type.
   ): Promise<{}> => {
     const url =
       "name" in args

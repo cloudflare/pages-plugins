@@ -50,11 +50,21 @@ export default defineConfig({
       "typescript/no-unnecessary-type-assertion": "off",
 
       // Rules this project already enforced that are not in the preset.
+      "eslint/no-constant-condition": ["error", { checkLoops: "all" }],
       "eslint/no-inner-declarations": "error",
       "eslint/no-template-curly-in-string": "error",
       "eslint/prefer-rest-params": "error",
       "eslint/prefer-spread": "error",
       "typescript/no-namespace": "error",
+      // `ban-types` also reported `{}` inside intersections such as `T & {}`.
+      "typescript/no-restricted-types": [
+        "error",
+        {
+          types: {
+            "{}": "Use `object`, `unknown` or `Record<string, never>`.",
+          },
+        },
+      ],
       "typescript/no-this-alias": "error",
       "typescript/no-var-requires": "error",
       "unicorn-js/expiring-todo-comments": "error",
