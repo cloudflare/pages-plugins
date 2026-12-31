@@ -6,7 +6,7 @@ import { RequestTracer, resolve } from "@cloudflare/workers-honeycomb-logger";
 
 type HoneycombPagesPluginFunction<
   Env = unknown,
-  Params extends string = any,
+  Params extends string = string,
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data & PluginData, PluginArgs>;
 
@@ -48,6 +48,7 @@ function proxyFetch(
   return obj;
 }
 
+// oxlint-disable-next-line typescript/no-unsafe-function-type -- Wraps any binding method.
 function proxyGet(fn: Function, tracer: RequestTracer, do_name: string) {
   return new Proxy(fn, {
     apply: (target, thisArg, argArray) => {
@@ -74,6 +75,7 @@ function proxyNS(
   });
 }
 
+// oxlint-disable-next-line typescript/no-explicit-any -- Bindings can have any type.
 function proxyEnv(env: any, tracer: RequestTracer): any {
   return new Proxy(env, {
     get: (target, prop, receiver) => {

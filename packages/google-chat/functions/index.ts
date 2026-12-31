@@ -3,7 +3,7 @@ import { KJUR } from "jsrsasign";
 
 type GoogleChatPagesPluginFunction<
   Env = unknown,
-  Params extends string = any,
+  Params extends string = string,
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data, PluginArgs>;
 
@@ -21,7 +21,7 @@ const isAuthorized = async (request: Request) => {
     "https://www.googleapis.com/service_accounts/v1/metadata/x509/chat@system.gserviceaccount.com",
   );
   const keys = (await keysResponse.json()) as Record<string, string>;
-  const cert = Object.entries(keys).find(([id, cert]) => id === kid)[1];
+  const cert = Object.entries(keys).find(([id]) => id === kid)[1];
 
   return KJUR.jws.JWS.verifyJWT(jwt, cert, { alg: ["RS256"] });
 };

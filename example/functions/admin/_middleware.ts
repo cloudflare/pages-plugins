@@ -22,7 +22,7 @@ export const onRequest = [
     return next();
   }) as PagesFunction<
     unknown,
-    any,
+    string,
     SentryPluginData & CloudflareAccessPluginData
   >,
 ];

@@ -2,7 +2,7 @@ import type { PluginArgs, PluginData } from "@cloudflare/pages-plugin-hcaptcha";
 
 type hCaptchaPagesPluginFunction<
   Env = unknown,
-  Params extends string = any,
+  Params extends string = string,
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data & PluginData, PluginArgs>;
 

@@ -6,7 +6,7 @@ interface Props {
 
 export const onRequest = vercelOGPagesPlugin<Props>({
   imagePathSuffix: "/social-image.png",
-  component: ({ ogTitle, pathname }) => {
+  component: ({ ogTitle }) => {
     return <div style={{ display: "flex" }}>{ogTitle}</div>;
   },
   extractors: {

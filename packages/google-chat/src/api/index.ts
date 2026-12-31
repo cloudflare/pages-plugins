@@ -78,6 +78,7 @@ export class GoogleChatAPI {
 
     const response = await fetch(request);
 
+    // oxlint-disable-next-line typescript/no-explicit-any -- Responses are not checked yet.
     return (await response.json()) as Promise<any>;
   };
 
@@ -184,6 +185,7 @@ export class GoogleChatAPI {
           name: string;
         }
       | { space: string; message: string },
+    // oxlint-disable-next-line typescript/no-empty-object-type -- Published type.
   ): Promise<{}> => {
     const url =
       "name" in args

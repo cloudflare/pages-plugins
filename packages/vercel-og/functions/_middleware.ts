@@ -3,7 +3,7 @@ import { ImageResponse } from "@cloudflare/pages-plugin-vercel-og/api";
 
 type vercelOGPagesPluginFunction<
   Env = unknown,
-  Params extends string = any,
+  Params extends string = string,
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data, PluginArgs>;
 

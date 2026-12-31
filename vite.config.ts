@@ -13,6 +13,9 @@ export default defineConfig({
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
+    // Oxlint reserves the name `unicorn` for its own version of the plugin,
+    // which does not have `expiring-todo-comments`.
+    jsPlugins: [{ name: "unicorn-js", specifier: "eslint-plugin-unicorn" }],
     ignorePatterns: [
       ...cloudflare.ignorePatterns,
       "**/_worker.js/**",
@@ -32,9 +35,8 @@ export default defineConfig({
       "unicorn/prefer-string-replace-all": "off",
 
       // Plugin types mirror `PagesPluginFunction`, which uses
-      // `Params extends string = any` and `Record<string, unknown>` data.
+      // `Record<string, unknown>` data.
       "quality/no-unsafe-dictionary-type": "off",
-      "typescript/no-explicit-any": "off",
 
       // JSON responses, tokens and bindings are untyped.
       "typescript/no-unsafe-argument": "off",
@@ -43,9 +45,6 @@ export default defineConfig({
       "typescript/no-unsafe-member-access": "off",
       "typescript/no-unsafe-return": "off",
       "typescript/no-unsafe-type-assertion": "off",
-
-      // `{}` is part of the published types.
-      "typescript/no-empty-object-type": "off",
 
       // `json<T>()` takes its type from the assertion, so it is needed.
       "typescript/no-unnecessary-type-assertion": "off",
@@ -58,8 +57,23 @@ export default defineConfig({
       "typescript/no-namespace": "error",
       "typescript/no-this-alias": "error",
       "typescript/no-var-requires": "error",
+      "unicorn-js/expiring-todo-comments": "error",
     },
     overrides: [
+      {
+        // Rules this project already enforced that the preset turns off or
+        // loosens for TypeScript files or tests.
+        files: ["**/*"],
+        rules: {
+          "eslint/no-class-assign": "error",
+          "eslint/no-unused-vars": [
+            "error",
+            // Oxlint ignores names that start with `_` unless these are set.
+            { argsIgnorePattern: "^$", varsIgnorePattern: "^$" },
+          ],
+          "typescript/no-explicit-any": "error",
+        },
+      },
       {
         // Errors from later handlers must not turn into a login redirect, so
         // `next()` is returned from the `try` block without `await`.
@@ -72,7 +86,6 @@ export default defineConfig({
         rules: {
           "quality/no-reflect-apply": "off",
           "quality/no-reflect-get": "off",
-          "typescript/no-unsafe-function-type": "off",
         },
       },
     ],

@@ -5,6 +5,7 @@ type ProvidedProps = {
   pathname: string;
 };
 
+// oxlint-disable-next-line typescript/no-empty-object-type -- Published type.
 export type PluginArgs<Props extends {} = {}> = {
   imagePathSuffix: string;
   component: FunctionComponent<Props & ProvidedProps>;
@@ -19,6 +20,7 @@ export type PluginArgs<Props extends {} = {}> = {
   };
 };
 
+// oxlint-disable-next-line typescript/no-empty-object-type -- Published type.
 export default function <Props extends {} = {}>(
   args: PluginArgs<Props>,
 ): PagesFunction;
