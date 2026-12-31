@@ -1,7 +1,44 @@
 import cloudflare from "@cloudflare/oxlint-config/vite-plus";
 import { defineConfig } from "vite-plus";
 
+// `vp pack` runs in the packages that export `src/api` as `./api`. Dependencies
+// are bundled. Wrangler builds the `functions` folders.
+const api = {
+  entry: { "api/index": "src/api/index.ts" },
+  format: "esm",
+  platform: "neutral",
+  target: "esnext",
+  sourcemap: true,
+  clean: false,
+} as const;
+
 export default defineConfig({
+  pack: [
+    {
+      ...api,
+      outDir: "dist/src",
+      dts: false,
+      deps: {
+        alwaysBundle: [/./],
+        // vercel-og copies these next to the output.
+        neverBundle: [/\.(bin|wasm)(\?module)?$/],
+        onlyBundle: false,
+      },
+      inputOptions: {
+        makeAbsoluteExternalsRelative: false,
+        resolve: {
+          mainFields: ["module", "browser", "main"],
+          conditionNames: ["workerd", "import", "module", "default"],
+        },
+      },
+    },
+    {
+      ...api,
+      outDir: "dist/types",
+      dts: { dtsOnly: true, sourcemap: true },
+      deps: { neverBundle: true },
+    },
+  ],
   fmt: {
     printWidth: 80,
     // Reformatting it would conflict with #73.

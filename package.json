@@ -24,7 +24,7 @@
     "precheck:fix": "npm run build",
     "check:fix": "vp check --fix",
     "postinstall": "patch-package",
-    "publish": "npm run build && npx changeset publish",
+    "publish": "npm run check && npx changeset publish",
     "prestart": "npm run build",
     "start": "npm run start --workspace=./example",
     "pretest": "npm run build",
@@ -36,7 +36,6 @@
     "@cloudflare/workers-types": "^4.20240222.0",
     "@types/cookie": "0.5.4",
     "@types/react": "^18.2.61",
-    "esbuild": "^0.20.1",
     "eslint": "8.57.0",
     "eslint-plugin-unicorn": "51.0.1",
     "patch-package": "^8.0.0",
@@ -46,10 +45,7 @@
   },
   "overrides": {
     "@types/node": "18.11.18",
-    "vite": {
-      ".": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
-      "esbuild": "^0.20.1"
-    }
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
   },
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0",
