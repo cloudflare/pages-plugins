@@ -37,13 +37,14 @@ const generateValidator =
     jwt: string;
     payload: object;
   }> => {
-    const jwt = extractJWTFromRequest(request);
+    // A missing header throws below, and the caller redirects to the login page.
+    const jwt = extractJWTFromRequest(request) as string;
 
     const parts = jwt.split(".");
     if (parts.length !== 3) {
       throw new Error("JWT does not have three parts.");
     }
-    const [header, payload, signature] = parts;
+    const [header, payload, signature] = parts as [string, string, string];
 
     const textDecoder = new TextDecoder("utf-8");
     const { kid, alg } = JSON.parse(

@@ -13,7 +13,7 @@ export const onRequest = vercelOGPagesPlugin<Props>({
     on: {
       'meta[property="og:title"]': (props) => ({
         element(element) {
-          props.ogTitle = element.getAttribute("content");
+          props.ogTitle = element.getAttribute("content") as string;
         },
       }),
     },

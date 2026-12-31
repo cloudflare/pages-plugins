@@ -22,10 +22,10 @@ export const onRequest: StytchPagesPluginFunction = async ({
 }) => {
   const url = `${pluginArgs.env}sessions/authenticate`;
 
-  const cookies = parse(request.headers.get("Cookie"));
+  const cookies = parse(request.headers.get("Cookie") as string);
 
   let payload: Payload = {
-    session_token: cookies.session_token,
+    session_token: cookies.session_token as string,
   };
 
   if (pluginArgs.session_token) {

@@ -6,7 +6,7 @@ type hCaptchaPagesPluginFunction<
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data & PluginData, PluginArgs>;
 
-const errorStringMap = {
+const errorStringMap: Record<string, string> = {
   "missing-input-secret": "Your secret key is missing.",
 
   "invalid-input-secret": "Your secret key is invalid or malformed.",
@@ -32,9 +32,11 @@ const errorStringMap = {
 export const onRequest: hCaptchaPagesPluginFunction = async (context) => {
   const {
     secret,
-    response: hCaptchaResponse = (await context.request.clone().formData())
-      .get("h-captcha-response")
-      .toString(),
+    response: hCaptchaResponse = (
+      (await context.request.clone().formData()).get("h-captcha-response") as
+        | File
+        | string
+    ).toString(),
     remoteip = context.request.headers.get("CF-Connecting-IP"),
     sitekey,
     onError,

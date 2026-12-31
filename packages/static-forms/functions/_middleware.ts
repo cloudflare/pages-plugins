@@ -11,10 +11,10 @@ export const onRequestPost: StaticFormPagesPluginFunction = async ({
   next,
   pluginArgs,
 }) => {
-  let formData: FormData, name: string;
+  let formData!: FormData, name!: string;
   try {
     formData = await request.formData();
-    name = formData.get("static-form-name").toString();
+    name = (formData.get("static-form-name") as File | string).toString();
   } catch {
     // Not a form submission.
   }

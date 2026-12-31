@@ -34,7 +34,7 @@ const sendAssertion = async (claims: Record<string, unknown>) => {
     pluginArgs: { domain, aud },
     data,
     next,
-    env: {},
+    env: { ASSETS: { fetch } },
     params: {},
     functionPath: "/",
     waitUntil: vi.fn(),

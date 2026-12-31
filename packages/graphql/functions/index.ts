@@ -7,11 +7,17 @@ type GraphQLPagesPluginFunction<
 > = PagesPluginFunction<Env, Params, Data, PluginArgs>;
 
 const extractGraphQLQueryFromRequest = async (request: Request) => {
-  if (/application\/graphql/i.test(request.headers.get("Content-Type"))) {
+  if (
+    /application\/graphql/i.test(request.headers.get("Content-Type") as string)
+  ) {
     return { source: await request.text() };
   }
 
-  const { query, variables, operationName } = await request.json();
+  const { query, variables, operationName } = (await request.json()) as {
+    query: string;
+    variables?: Record<string, unknown>;
+    operationName?: string;
+  };
 
   return {
     source: query,

@@ -110,7 +110,7 @@ export const onRequest: HoneycombPagesPluginFunction = async ({
     waitUntil(data.honeycomb.tracer.sendEvents());
     return response;
   } catch (thrown) {
-    data.honeycomb.tracer.finishResponse(undefined, thrown);
+    data.honeycomb.tracer.finishResponse(undefined, thrown as Error);
     waitUntil(data.honeycomb.tracer.sendEvents());
     throw thrown;
   }

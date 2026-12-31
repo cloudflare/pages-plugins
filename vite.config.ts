@@ -24,9 +24,7 @@ export default defineConfig({
       "**/_worker.js/**",
       "**/dist/**",
     ],
-    // The plugin functions have existing compiler errors. `npm run build` runs
-    // `tsc` for the packages that have an `src` folder.
-    options: { typeAware: true, typeCheck: false },
+    options: { typeAware: true, typeCheck: true },
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",
 

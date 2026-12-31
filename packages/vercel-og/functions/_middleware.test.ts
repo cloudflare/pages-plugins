@@ -46,7 +46,7 @@ const injectTags = async (options?: { height?: number; width?: number }) => {
       new Response("<head></head>", {
         headers: { "Content-Type": "text/html" },
       }),
-    env: {},
+    env: { ASSETS: { fetch } },
     params: {},
     functionPath: "/",
     waitUntil: vi.fn(),
