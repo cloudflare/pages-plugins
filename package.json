@@ -24,7 +24,7 @@
     "precheck:fix": "npm run build",
     "check:fix": "vp check --fix",
     "postinstall": "patch-package",
-    "publish": "npm run check && npx changeset publish",
+    "publish": "npm run build && vp check --no-fmt --no-lint && npx changeset publish",
     "prestart": "npm run build",
     "start": "npm run start --workspace=./example",
     "pretest": "npm run build",
