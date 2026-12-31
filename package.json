@@ -16,10 +16,12 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspace=./packages/static-forms && npm run build --workspaces --if-present",
+    "build": "vp run -r --cache build",
     "prebuild:prod": "npm run build",
     "build:prod": "npm run build:prod --workspace=./example",
+    "precheck": "npm run build",
     "check": "vp check",
+    "precheck:fix": "npm run build",
     "check:fix": "vp check --fix",
     "postinstall": "patch-package",
     "publish": "npm run build && npx changeset publish",
