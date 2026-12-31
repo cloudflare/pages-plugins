@@ -14,7 +14,7 @@ If you would like to contribute to this repository, for any non-trivial changes,
 1. `npm i`
 1. `npm run build`
 
-Before opening a pull request, run `npm test`, `npm run lint` and `npm run format:check`. `npm run format` fixes formatting.
+Before opening a pull request, run `npm test` and `npm run check`. `npm run check:fix` fixes formatting and some lint findings.
 
 ## Changesets
 

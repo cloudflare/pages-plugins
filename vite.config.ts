@@ -15,7 +15,10 @@ export default defineConfig({
     env: cloudflare.env,
     // Oxlint reserves the name `unicorn` for its own version of the plugin,
     // which does not have `expiring-todo-comments`.
-    jsPlugins: [{ name: "unicorn-js", specifier: "eslint-plugin-unicorn" }],
+    jsPlugins: [
+      { name: "unicorn-js", specifier: "eslint-plugin-unicorn" },
+      { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+    ],
     ignorePatterns: [
       ...cloudflare.ignorePatterns,
       "**/_worker.js/**",
@@ -25,6 +28,8 @@ export default defineConfig({
     // `tsc` for the packages that have an `src` folder.
     options: { typeAware: true, typeCheck: false },
     rules: {
+      "vite-plus/prefer-vite-plus-imports": "error",
+
       // Style only.
       "eslint/curly": "off",
       "quality/no-conditional-empty-object-spread": "off",
