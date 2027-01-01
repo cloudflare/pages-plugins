@@ -6,7 +6,7 @@ import {
 
 type CloudflareAccessPagesPluginFunction<
   Env = unknown,
-  Params extends string = any,
+  Params extends string = string,
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data, PluginArgs>;
 
@@ -37,13 +37,14 @@ const generateValidator =
     jwt: string;
     payload: object;
   }> => {
-    const jwt = extractJWTFromRequest(request);
+    // A missing header throws below, and the caller redirects to the login page.
+    const jwt = extractJWTFromRequest(request) as string;
 
     const parts = jwt.split(".");
     if (parts.length !== 3) {
       throw new Error("JWT does not have three parts.");
     }
-    const [header, payload, signature] = parts;
+    const [header, payload, signature] = parts as [string, string, string];
 
     const textDecoder = new TextDecoder("utf-8");
     const { kid, alg } = JSON.parse(
@@ -141,7 +142,9 @@ export const onRequest: CloudflareAccessPagesPluginFunction = async ({
     };
 
     return next();
-  } catch {}
+  } catch {
+    // Requests without a valid token are redirected to the login page.
+  }
 
   return new Response(null, {
     status: 302,

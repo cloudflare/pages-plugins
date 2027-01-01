@@ -34,7 +34,7 @@
     "@cloudflare/workers-honeycomb-logger": "^2.3.3"
   },
   "volta": {
-    "node": "20.11.0",
+    "node": "24.24.0",
     "npm": "10.2.4"
   }
 }

@@ -5,11 +5,11 @@ import type {
 
 type turnstilePagesPluginFunction<
   Env = unknown,
-  Params extends string = any,
+  Params extends string = string,
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data & PluginData, PluginArgs>;
 
-const errorStringMap = {
+const errorStringMap: Record<string, string> = {
   "missing-input-secret": "The secret parameter was not passed.",
 
   "invalid-input-secret": "The secret parameter was invalid or did not exist.",
@@ -41,9 +41,11 @@ const SITEVERIFY_URL =
 export const onRequest: turnstilePagesPluginFunction = async (context) => {
   const {
     secret,
-    response: turnstileResponse = (await context.request.clone().formData())
-      .get("cf-turnstile-response")
-      .toString(),
+    response: turnstileResponse = (
+      (await context.request.clone().formData()).get(
+        "cf-turnstile-response",
+      ) as File | string
+    ).toString(),
     remoteip = context.request.headers.get("CF-Connecting-IP"),
     idempotency_key: idempotencyKey,
     onError,

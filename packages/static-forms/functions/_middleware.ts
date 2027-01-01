@@ -1,8 +1,8 @@
-import { PluginArgs } from "@cloudflare/pages-plugin-static-forms";
+import type { PluginArgs } from "@cloudflare/pages-plugin-static-forms";
 
 type StaticFormPagesPluginFunction<
   Env = unknown,
-  Params extends string = any,
+  Params extends string = string,
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data, PluginArgs>;
 
@@ -11,11 +11,13 @@ export const onRequestPost: StaticFormPagesPluginFunction = async ({
   next,
   pluginArgs,
 }) => {
-  let formData: FormData, name: string;
+  let formData!: FormData, name!: string;
   try {
     formData = await request.formData();
-    name = formData.get("static-form-name").toString();
-  } catch {}
+    name = (formData.get("static-form-name") as File | string).toString();
+  } catch {
+    // Not a form submission.
+  }
 
   if (name) {
     formData.delete("static-form-name");

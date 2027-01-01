@@ -78,6 +78,7 @@ export class GoogleChatAPI {
 
     const response = await fetch(request);
 
+    // oxlint-disable-next-line typescript/no-explicit-any -- Responses are not checked yet.
     return (await response.json()) as Promise<any>;
   };
 
@@ -184,6 +185,7 @@ export class GoogleChatAPI {
           name: string;
         }
       | { space: string; message: string },
+    // oxlint-disable-next-line typescript/no-empty-object-type, typescript/no-restricted-types -- Published type.
   ): Promise<{}> => {
     const url =
       "name" in args
@@ -210,7 +212,7 @@ export class GoogleChatAPI {
 
   updateMessage = async (
     args: // 'message.name' is almost certainly meant to be just 'name', so we handle both cases to be nice
-    | {
+      | {
           "message.name": string;
         }
       | { name: string }

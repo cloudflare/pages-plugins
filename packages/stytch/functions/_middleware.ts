@@ -1,9 +1,9 @@
-import { parse } from "cookie";
 import type { PluginArgs, PluginData } from "@cloudflare/pages-plugin-stytch";
+import { parse } from "cookie";
 
 type StytchPagesPluginFunction<
   Env = unknown,
-  Params extends string = any,
+  Params extends string = string,
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data & PluginData, PluginArgs>;
 
@@ -22,10 +22,10 @@ export const onRequest: StytchPagesPluginFunction = async ({
 }) => {
   const url = `${pluginArgs.env}sessions/authenticate`;
 
-  const cookies = parse(request.headers.get("Cookie"));
+  const cookies = parse(request.headers.get("Cookie") as string);
 
   let payload: Payload = {
-    session_token: cookies.session_token,
+    session_token: cookies.session_token as string,
   };
 
   if (pluginArgs.session_token) {

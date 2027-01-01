@@ -19,14 +19,14 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v6
 
-      - name: Setup Node.js 24
-        uses: actions/setup-node@v6
+      - name: Setup Vite+ and Node.js 24
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: "24"
-          package-manager-cache: false
+          run-install: false
 
       - name: Install Dependencies
-        run: npm ci
+        run: vp install --frozen-lockfile
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets

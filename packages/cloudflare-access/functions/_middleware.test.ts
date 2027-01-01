@@ -1,4 +1,11 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vite-plus/test";
 import { onRequest } from "./_middleware.js";
 
 const domain = "https://test.cloudflareaccess.com";
@@ -27,7 +34,7 @@ const sendAssertion = async (claims: Record<string, unknown>) => {
     pluginArgs: { domain, aud },
     data,
     next,
-    env: {},
+    env: { ASSETS: { fetch } },
     params: {},
     functionPath: "/",
     waitUntil: vi.fn(),

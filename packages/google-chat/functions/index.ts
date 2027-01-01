@@ -3,12 +3,16 @@ import { KJUR } from "jsrsasign";
 
 type GoogleChatPagesPluginFunction<
   Env = unknown,
-  Params extends string = any,
+  Params extends string = string,
   Data extends Record<string, unknown> = Record<string, unknown>,
 > = PagesPluginFunction<Env, Params, Data, PluginArgs>;
 
+// These throw when the header or the key is missing, and the caller then
+// rejects the request.
 const extractJWTFromRequest = (request: Request) => {
-  return request.headers.get("Authorization").split("Bearer ")[1];
+  return (request.headers.get("Authorization") as string).split(
+    "Bearer ",
+  )[1] as string;
 };
 
 const isAuthorized = async (request: Request) => {
@@ -21,7 +25,9 @@ const isAuthorized = async (request: Request) => {
     "https://www.googleapis.com/service_accounts/v1/metadata/x509/chat@system.gserviceaccount.com",
   );
   const keys = (await keysResponse.json()) as Record<string, string>;
-  const cert = Object.entries(keys).find(([id, cert]) => id === kid)[1];
+  const cert = (
+    Object.entries(keys).find(([id]) => id === kid) as [string, string]
+  )[1];
 
   return KJUR.jws.JWS.verifyJWT(jwt, cert, { alg: ["RS256"] });
 };
@@ -33,7 +39,9 @@ export const onRequestPost: GoogleChatPagesPluginFunction = async ({
   let authorized = false;
   try {
     authorized = await isAuthorized(request);
-  } catch {}
+  } catch {
+    // Requests that cannot be verified are not authorized.
+  }
 
   if (!authorized) {
     return new Response(null, { status: 403 });

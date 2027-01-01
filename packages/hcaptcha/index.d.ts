@@ -3,6 +3,7 @@ export type PluginArgs = {
   response?: string;
   remoteip?: string;
   sitekey?: string;
+  // oxlint-disable-next-line typescript/no-explicit-any -- Published type. Accepts handlers for any route params.
   onError?: PagesFunction<unknown, any, PluginData>;
 };
 

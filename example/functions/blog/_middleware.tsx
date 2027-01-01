@@ -6,14 +6,14 @@ interface Props {
 
 export const onRequest = vercelOGPagesPlugin<Props>({
   imagePathSuffix: "/social-image.png",
-  component: ({ ogTitle, pathname }) => {
+  component: ({ ogTitle }) => {
     return <div style={{ display: "flex" }}>{ogTitle}</div>;
   },
   extractors: {
     on: {
       'meta[property="og:title"]': (props) => ({
         element(element) {
-          props.ogTitle = element.getAttribute("content");
+          props.ogTitle = element.getAttribute("content") as string;
         },
       }),
     },

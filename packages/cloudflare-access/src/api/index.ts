@@ -1,4 +1,4 @@
-import { Identity } from "@cloudflare/pages-plugin-cloudflare-access";
+import type { Identity } from "@cloudflare/pages-plugin-cloudflare-access";
 
 export const getIdentity = async ({
   jwt,
